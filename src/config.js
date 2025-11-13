@@ -4,14 +4,16 @@
 // 2. Crear un nuevo proyecto o seleccionar uno existente
 // 3. Habilitar "Google Sheets API"
 // 4. Crear credenciales (API Key para desarrollo simple, u OAuth 2.0 para producción)
-// 5. Reemplazar los valores abajo con tus credenciales
+// 5. Crear un archivo .env con tus credenciales (ver .env.example)
 
 export const GOOGLE_CONFIG = {
   // Tu API Key de Google Cloud Console
-  API_KEY: 'TU_API_KEY_AQUI',
+  // Se lee de la variable de entorno VITE_GOOGLE_API_KEY (archivo .env)
+  API_KEY: import.meta.env.VITE_GOOGLE_API_KEY || 'TU_API_KEY_AQUI',
 
   // ID del Google Sheet (extraído de la URL)
-  SPREADSHEET_ID: '18CcLripZYRdxU6XRntKmM2iAt-i2zzsQ_X5fmdY7lII',
+  // Se lee de la variable de entorno VITE_SPREADSHEET_ID (archivo .env)
+  SPREADSHEET_ID: import.meta.env.VITE_SPREADSHEET_ID || '18CcLripZYRdxU6XRntKmM2iAt-i2zzsQ_X5fmdY7lII',
 
   // Nombres de las hojas
   SHEETS: {
